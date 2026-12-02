@@ -61,7 +61,21 @@ dialog{border:0;border-radius:15px;width:min(620px,calc(100% - 24px));padding:0;
 <div class="field wide meta">EAN-zoekfunctie gebruikt Open Food Facts als extra catalogus; filamentproducten staan daar mogelijk niet in. Afbeeldingen kun je altijd zelf uploaden of via een URL toevoegen.</div>
 </div></div><div class="modalfoot"><button type="button" class="secondary" onclick="closeDialog('editDialog')">Annuleren</button><button type="submit">Opslaan</button></div></form></dialog>
 <dialog id="scannerDialog"><div class="modalhead"><span>Barcode scannen</span><button class="mini secondary" onclick="stopScan()">Sluiten</button></div><div class="modalbody"><video id="scannerVideo" playsinline></video><p id="scanHelp" class="meta">Richt de camera op de barcode. Geef toestemming voor cameragebruik.</p><div class="field"><label>Of voer barcode handmatig in</label><input id="manualBarcode" inputmode="numeric" placeholder="EAN / barcode"><button style="margin-top:8px" onclick="useManualBarcode()">Barcode gebruiken</button></div></div></dialog>
-<div id="notice"></div>
+
+ <dialog id="importDialog">
+ <div class="modalhead"><span>Excel importeren</span></div>
+ <div class="modalbody">
+  <p id="importText" style="margin:0 0 12px"></p>
+  <div class="meta"><b>Vervangen</b>: de hele huidige voorraad wordt vervangen door het Excel-bestand.<br><b>Bijwerken</b>: bestaande regels (materiaal + kleur) worden aangepast, nieuwe regels toegevoegd.<br><b>Annuleren</b>: er verandert niets.</div>
+ </div>
+ <div class="modalfoot">
+  <button type="button" class="secondary" onclick="importChoice('cancel')">Annuleren</button>
+  <button type="button" onclick="importChoice('update')">Bijwerken</button>
+  <button type="button" class="danger" onclick="importChoice('replace')">Vervangen</button>
+ </div>
+</dialog>
+ 
+ <div id="notice"></div>
 <script>
 const SEED=[{"id": "1-PLA", "nr": 1, "material": "PLA", "color": "Light Pink", "oldColor": "Light Pink", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "2-PLA", "nr": 2, "material": "PLA", "color": "Ultra Green", "oldColor": "Apple Green", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "3-PLA", "nr": 3, "material": "PLA", "color": "Grey Olive", "oldColor": "Mouse Grey", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "4-PLA", "nr": 4, "material": "PLA", "color": "Fluor Orange", "oldColor": "Fluor Orange", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "5-PLA", "nr": 5, "material": "PLA", "color": "Cream", "oldColor": "Cream", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "6-PLA", "nr": 6, "material": "PLA", "color": "Chocolate Brown", "oldColor": "Mahogany Brown", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "7-PLA", "nr": 7, "material": "PLA", "color": "Light Grey", "oldColor": "Light Grey", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "8-PLA", "nr": 8, "material": "PLA", "color": "Pearl Gold", "oldColor": "Pearl Gold", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "9-PLA", "nr": 9, "material": "PLA", "color": "Yellow", "oldColor": "Traffic Yellow", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "10-PLA", "nr": 10, "material": "PLA", "color": "Clover Green", "oldColor": "Turquoise Green", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "11-PLA", "nr": 11, "material": "PLA", "color": "White", "oldColor": "Signal White", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "12-PLA", "nr": 12, "material": "PLA", "color": "Chestnut Red", "oldColor": "Wine Red", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "13-PLA", "nr": 13, "material": "PLA", "color": "Ultramarine Blue", "oldColor": "Ultramarine Blue", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "14-PLA", "nr": 14, "material": "PLA", "color": "Steel Blue", "oldColor": "Steel Blue", "ean": "6013915566565", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "15-PLA", "nr": 15, "material": "PLA", "color": "Green", "oldColor": "Traffic Green", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "16-PLA", "nr": 16, "material": "PLA", "color": "Violet", "oldColor": "Signal Violet", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "17-PLA", "nr": 17, "material": "PLA", "color": "Iron Gray", "oldColor": "Iron Gray", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "18-PLA", "nr": 18, "material": "PLA", "color": "Light Blue", "oldColor": "Light Blue", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "19-PLA", "nr": 19, "material": "PLA", "color": "Brown Grey", "oldColor": "Grey Olive", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "20-PLA", "nr": 20, "material": "PLA", "color": "Black", "oldColor": "Traffic Black", "ean": "6013918429485", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "21-PLA", "nr": 21, "material": "PLA", "color": "Red", "oldColor": "Traffic Red", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "22-PLA", "nr": 22, "material": "PLA", "color": "Fluor Green", "oldColor": "Fluor Green", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "23-PLA", "nr": 23, "material": "PLA", "color": "Blue", "oldColor": "Traffic Blue", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "24-PLA", "nr": 24, "material": "PLA", "color": "Orange", "oldColor": "Pure Orange", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "25-PLA", "nr": 25, "material": "PLA", "color": "Fluor Pink", "oldColor": "Fluor Pink", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "26-PLA", "nr": 26, "material": "PLA", "color": "Jade Green", "oldColor": "Pastel Turquoise", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "27-PLA", "nr": 27, "material": "PLA", "color": "Fluor Yellow", "oldColor": "Fluor Yellow", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "28-PLA", "nr": 28, "material": "PLA", "color": "Purple", "oldColor": "Blue Lilac", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "29-PLA", "nr": 29, "material": "PLA", "color": "Terracotta", "oldColor": "Terracotta", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "30-PLA", "nr": 30, "material": "PLA", "color": "Ochre Brown", "oldColor": "Ochre Brown", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "31-PLA", "nr": 31, "material": "PLA", "color": "Dark Red", "oldColor": "Signal Red", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "32-PLA", "nr": 32, "material": "PLA", "color": "Pink", "oldColor": "Telemagenta", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "33-PLA", "nr": 33, "material": "PLA", "color": "Broken White", "oldColor": "Pure White", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "34-PLA", "nr": 34, "material": "PLA", "color": "Silver", "oldColor": "Silver", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "35-PLA", "nr": 35, "material": "PLA", "color": "Yellow Gold", "oldColor": "Yellow Gold", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "36-PLA", "nr": 36, "material": "PLA", "color": "Bronze", "oldColor": "Bronze", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "37-PLA", "nr": 37, "material": "PLA", "color": "Mimosa Yellow", "oldColor": "Sulfur Yellow", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "38-PLA", "nr": 38, "material": "PLA", "color": "Basil Green", "oldColor": "Leaf Green", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "39-PLA", "nr": 39, "material": "PLA", "color": "Natural", "oldColor": "Natural", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "40-PLA", "nr": 40, "material": "PLA", "color": "Sky Blue", "oldColor": "Sky Blue", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "41-ABS", "nr": 41, "material": "ABS", "color": "Light Pink", "oldColor": "Light Pink", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "42-ABS", "nr": 42, "material": "ABS", "color": "Ultra Green", "oldColor": "Apple Green", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "43-ABS", "nr": 43, "material": "ABS", "color": "Grey Olive", "oldColor": "Mouse Grey", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "44-ABS", "nr": 44, "material": "ABS", "color": "Fluor Orange", "oldColor": "Fluor Orange", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "45-ABS", "nr": 45, "material": "ABS", "color": "Cream", "oldColor": "Cream", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "46-ABS", "nr": 46, "material": "ABS", "color": "Chocolate Brown", "oldColor": "Mahogany Brown", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "47-ABS", "nr": 47, "material": "ABS", "color": "Light Grey", "oldColor": "Light Grey", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "48-ABS", "nr": 48, "material": "ABS", "color": "Pearl Gold", "oldColor": "Pearl Gold", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "49-ABS", "nr": 49, "material": "ABS", "color": "Yellow", "oldColor": "Traffic Yellow", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "50-ABS", "nr": 50, "material": "ABS", "color": "Clover Green", "oldColor": "Turquoise Green", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "51-ABS", "nr": 51, "material": "ABS", "color": "White", "oldColor": "Signal White", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "52-ABS", "nr": 52, "material": "ABS", "color": "Chestnut Red", "oldColor": "Wine Red", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "53-ABS", "nr": 53, "material": "ABS", "color": "Ultramarine Blue", "oldColor": "Ultramarine Blue", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "54-ABS", "nr": 54, "material": "ABS", "color": "Steel Blue", "oldColor": "Steel Blue", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "55-ABS", "nr": 55, "material": "ABS", "color": "Green", "oldColor": "Traffic Green", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "56-ABS", "nr": 56, "material": "ABS", "color": "Violet", "oldColor": "Signal Violet", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "57-ABS", "nr": 57, "material": "ABS", "color": "Iron Gray", "oldColor": "Iron Gray", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "58-ABS", "nr": 58, "material": "ABS", "color": "Light Blue", "oldColor": "Light Blue", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "59-ABS", "nr": 59, "material": "ABS", "color": "Brown Grey", "oldColor": "Grey Olive", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "60-ABS", "nr": 60, "material": "ABS", "color": "Black", "oldColor": "Traffic Black", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "61-ABS", "nr": 61, "material": "ABS", "color": "Red", "oldColor": "Traffic Red", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "62-ABS", "nr": 62, "material": "ABS", "color": "Fluor Green", "oldColor": "Fluor Green", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "63-ABS", "nr": 63, "material": "ABS", "color": "Blue", "oldColor": "Traffic Blue", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "64-ABS", "nr": 64, "material": "ABS", "color": "Orange", "oldColor": "Pure Orange", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "65-ABS", "nr": 65, "material": "ABS", "color": "Fluor Pink", "oldColor": "Fluor Pink", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "66-ABS", "nr": 66, "material": "ABS", "color": "Jade Green", "oldColor": "Pastel Turquoise", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "67-ABS", "nr": 67, "material": "ABS", "color": "Fluor Yellow", "oldColor": "Fluor Yellow", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "68-ABS", "nr": 68, "material": "ABS", "color": "Purple", "oldColor": "Blue Lilac", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "69-ABS", "nr": 69, "material": "ABS", "color": "Terracotta", "oldColor": "Terracotta", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "70-ABS", "nr": 70, "material": "ABS", "color": "Ochre Brown", "oldColor": "Ochre Brown", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "71-ABS", "nr": 71, "material": "ABS", "color": "Dark Red", "oldColor": "Signal Red", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "72-ABS", "nr": 72, "material": "ABS", "color": "Pink", "oldColor": "Telemagenta", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "73-ABS", "nr": 73, "material": "ABS", "color": "Broken White", "oldColor": "Pure White", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "74-ABS", "nr": 74, "material": "ABS", "color": "Silver", "oldColor": "Silver", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "75-ABS", "nr": 75, "material": "ABS", "color": "Yellow Gold", "oldColor": "Yellow Gold", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "76-ABS", "nr": 76, "material": "ABS", "color": "Bronze", "oldColor": "Bronze", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "77-ABS", "nr": 77, "material": "ABS", "color": "Mimosa Yellow", "oldColor": "Sulfur Yellow", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "78-ABS", "nr": 78, "material": "ABS", "color": "Basil Green", "oldColor": "Leaf Green", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "79-ABS", "nr": 79, "material": "ABS", "color": "Natural", "oldColor": "Natural", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}, {"id": "80-ABS", "nr": 80, "material": "ABS", "color": "Sky Blue", "oldColor": "Sky Blue", "ean": "", "brand": "TM 3D", "count": 0, "photo": "", "supplier": "", "notes": ""}];
 const KEY='wh_filament_manager_v1';
@@ -99,6 +113,79 @@ function exportBackup(){let b=new Blob([JSON.stringify({items,minimum},null,2)],
 function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
 function exportExcel(){if(!window.XLSX){loadXLSX(()=>exportExcel());return}let rows=items.map(x=>({'Nr':x.nr,'Materiaal':x.material,'Kleur':x.color,'Kleur oud':x.oldColor,'Barcode':x.ean,'Merk':x.brand,'Aantal':x.count,'Leverancier':x.supplier,'Foto URL':x.photo,'Opmerkingen':x.notes}));let ws=XLSX.utils.json_to_sheet(rows),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Filament voorraad');XLSX.writeFile(wb,'WH_Filament_Voorraad.xlsx')}
 function loadXLSX(cb){let s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';s.onload=cb;s.onerror=()=>toast('Excel-module niet geladen; controleer internetverbinding');document.head.appendChild(s)}
-function importExcel(e){let file=e.target.files[0];if(!file)return;loadXLSX(()=>{let reader=new FileReader();reader.onload=ev=>{try{let wb=XLSX.read(ev.target.result,{type:'array'}),ws=wb.Sheets[wb.SheetNames[0]],rows=XLSX.utils.sheet_to_json(ws,{defval:''});let imported=rows.map((r,i)=>({id:'import-'+Date.now()+'-'+i,nr:+(r.Nr||r.nr||i+1),material:String(r.Materiaal||r.material||'PLA'),color:String(r.Kleur||r.color||''),oldColor:String(r['Kleur oud']||r.oldColor||''),ean:String(r.Barcode||r.EAN||r.ean||''),brand:String(r.Merk||r.brand||'TM 3D'),count:+(r.Aantal||r.count||0),supplier:String(r.Leverancier||''),photo:String(r['Foto URL']||''),notes:String(r.Opmerkingen||'')})).filter(x=>x.color);if(!imported.length)throw Error('Geen herkenbare regels');if(confirm(imported.length+' regels gevonden. Toevoegen aan huidige voorraad?')){items.push(...imported);persist();toast(imported.length+' regels geïmporteerd')}}catch(err){toast('Import mislukt: '+err.message)}};reader.readAsArrayBuffer(file)});e.target.value=''}
-render();
+let importResolve=null;
+function askImport(n){
+ return new Promise(res=>{
+  importResolve=res;
+  document.getElementById('importText').textContent=n+' regels gevonden in het Excel-bestand. Wat wil je doen?';
+  document.getElementById('importDialog').showModal();
+ });
+}
+function importChoice(c){
+ let r=importResolve;importResolve=null;
+ document.getElementById('importDialog').close();
+ if(r)r(c);
+}
+document.getElementById('importDialog').addEventListener('close',()=>{
+ if(importResolve){importResolve('cancel');importResolve=null} // Escape = annuleren
+});
+
+function importExcel(e){
+ let file=e.target.files[0];if(!file)return;
+ loadXLSX(()=>{
+  let reader=new FileReader();
+  reader.onload=async ev=>{
+   try{
+    let wb=XLSX.read(ev.target.result,{type:'array'}),ws=wb.Sheets[wb.SheetNames[0]],rows=XLSX.utils.sheet_to_json(ws,{defval:''});
+    let imported=rows.map((r,i)=>({
+     id:'import-'+Date.now()+'-'+i,
+     nr:+(r.Nr||r.nr||i+1),
+     material:String(r.Materiaal||r.material||'PLA').toUpperCase().trim(),
+     color:String(r.Kleur||r.color||'').trim(),
+     oldColor:String(r['Kleur oud']||r.oldColor||''),
+     ean:String(r.Barcode||r.EAN||r.ean||'').trim(),
+     brand:String(r.Merk||r.brand||'TM 3D'),
+     count:+(r.Aantal??r.count??0)||0,
+     supplier:String(r.Leverancier||''),
+     photo:String(r['Foto URL']||''),
+     notes:String(r.Opmerkingen||'')
+    })).filter(x=>x.color);
+    if(!imported.length)throw Error('Geen herkenbare regels');
+
+    const choice=await askImport(imported.length);
+    if(choice==='cancel'){toast('Import geannuleerd');return}
+
+    let updated=0,added=0;
+    if(choice==='replace'){
+     items=imported;
+     added=imported.length;
+    }else{
+     const key=x=>(x.material+'|'+x.color).toLowerCase();
+     const existing=new Map(items.map(x=>[key(x),x]));
+     imported.forEach(n=>{
+      const old=existing.get(key(n));
+      if(old){
+       old.nr=n.nr||old.nr;
+       old.oldColor=n.oldColor||old.oldColor;
+       old.ean=n.ean||old.ean;
+       old.brand=n.brand||old.brand;
+       old.count=n.count;
+       old.supplier=n.supplier||old.supplier;
+       old.photo=n.photo||old.photo;
+       old.notes=n.notes||old.notes;
+       updated++;
+      }else{
+       items.push(n);existing.set(key(n),n);added++;
+      }
+     });
+    }
+    persist();
+    toast(choice==='replace'?added+' regels geïmporteerd (vervangen)':updated+' bijgewerkt, '+added+' nieuw');
+   }catch(err){toast('Import mislukt: '+err.message)}
+  };
+  reader.readAsArrayBuffer(file);
+ });
+ e.target.value='';
+}
+ 
 </script></body></html>
